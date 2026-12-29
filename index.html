@@ -135,7 +135,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav><div class="wrap nav">
   <a class="logo" href="#top">Karolayne Firmino</a>
-  <div class="links"><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></div>
+  <div class="links"><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#certificacoes">Certificações</a><a href="#contato">Contato</a></div>
   <div class="tools">
     <button class="btn sm ic" id="tema" aria-label="Alternar tema claro/escuro">Tema</button>
     <a class="btn sm" href="Curriculo-Karolayne-Firmino.pdf" download>Currículo</a>
@@ -147,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <span class="st"><i></i>Disponível para vaga júnior · Pernambuco</span>
     <h1>Karolayne Firmino</h1>
     <p class="role">Desenvolvedora full-stack júnior · Vue.js, Laravel e Java</p>
-    <p class="sub">Construo da interface à API, com autenticação, pagamento e testes. Antes de programar, fui designer gráfica, e isso aparece nas interfaces que entrego.</p>
+    <p class="sub">Construo da interface à API, com autenticação, pagamento e testes. Faço o UX/UI e o front-end dos meus projetos.</p>
     <div class="row">
       <a class="btn p" href="#projetos">Ver projetos</a>
       <a class="btn" href="Curriculo-Karolayne-Firmino.pdf" download>Baixar currículo</a>
@@ -173,7 +173,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <h2 style="margin-bottom:24px">Sobre</h2>
     <p>Sou técnica em Informática para Internet pelo IFPE (Campus Igarassu), curso concluído em 2026. Meu foco é o desenvolvimento full-stack: Vue.js no front-end, Laravel e MySQL no back-end, e Java com orientação a objetos. Meus projetos têm autenticação por token (Sanctum e JWT), permissões por perfil, API REST, pagamento com Mercado Pago e testes automatizados.</p>
-    <p>Antes do código, trabalhei como designer gráfica. Por isso desenho e implemento a interface: criei o Design System do TaskFlow, fiz o UX/UI e o front-end do RangoFácil e as identidades visuais do CliniGo e do GreenSystem. Cada tela passa pela pergunta "isso faz sentido para quem vai usar?".</p>
+    <p>Também projeto as interfaces dos meus projetos: criei o Design System do TaskFlow, fiz o UX/UI e o front-end do RangoFácil e desenhei as identidades visuais do CliniGo e do GreenSystem. Cada tela passa pela pergunta "isso faz sentido para quem vai usar?".</p>
     <p>Gosto de trabalhar em equipe. No projeto de pesquisa PIBITI/PIBIC liderei o time com Scrum e organizei as entregas por issues.</p>
   </div>
   <div class="fa">
@@ -195,10 +195,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li>Liderei o time com Scrum e organizei as entregas por issues.</li>
       <li>Defini a identidade visual do projeto.</li></ul></div>
     <div class="ti"><h3>Designer gráfica autônoma</h3>
-      <p class="mono">Papelaria personalizada · abr 2023 – dez 2023</p>
-      <ul><li>Atendia cada cliente, criava o design sob medida e acompanhava a impressão até a entrega.</li>
-      <li>Aprendi a transformar o pedido de quem usa em uma solução visual clara, o mesmo raciocínio que aplico ao projetar interfaces.</li></ul></div>
+      <p class="mono">Papelaria personalizada · abr 2023 – dez 2023</p></div>
   </div>
+</div></section>
+
+<section id="certificacoes"><div class="wrap">
+  <div class="sh"><h2>Certificações</h2><p class="lead">Cursos complementares à formação técnica, com carga horária e código de verificação.</p></div>
+  <div class="others" id="certs" style="margin-top:0;border-top:1px solid var(--line)"></div>
 </div></section>
 
 <section id="contato" class="ct"><div class="wrap">
@@ -247,6 +250,12 @@ const skills=[
  ['Em prática','Aprendendo construindo',[['Angular','TaskFlow'],['RxJS','TaskFlow'],['SCSS','TaskFlow'],['JWT','TaskFlow'],['Jest','TaskFlow'],['Docker','TaskFlow']]],
  ['Básico','Já usei, ainda sem projeto completo',[['React','exercício em TypeScript + Vite'],['Node.js','']]]
 ];
+const certs=[
+ ['Algoritmo','Curso em Vídeo','40 h','jul 2024','DA760-6297-1','algoritmo-curso-em-video'],
+ ['Boas-vindas ao Bootcamp Itaú: Java com Inteligência Artificial','DIO · Itaú','1 h','out 2026','U4WOUSFX','bootcamp-itau-java-ia-dio'],
+ ['Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes','DIO','2 h','out 2026','V4YPZYRU','fundamentos-ia-moderna-dio'],
+ ['Introdução à Engenharia de Prompts','DIO','1 h','dez 2026','YB7WNMCJ','engenharia-de-prompts-dio']
+];
 const $=s=>document.querySelector(s);
 const link=(h,t,c='')=>`<a class="btn sm ${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
 $('#destaques').innerHTML=destaques.map(p=>`<article class="card">
@@ -258,6 +267,7 @@ $('#destaques').innerHTML=destaques.map(p=>`<article class="card">
  <div class="lk">${link(p.code,'Código no GitHub')}</div></div></article>`).join('');
 $('#outros').innerHTML=outros.map(o=>`<div class="o"><b>${o.n}</b><p>${o.p}</p><div class="lk">${link(o.demo,'Ver ao vivo','p')}${link(o.code,'Código')}</div></div>`).join('');
 $('#skills').innerHTML=skills.map(s=>`<div class="sk"><h3>${s[0]}<small>${s[1]}</small></h3><div class="chips">${s[2].map(c=>`<span class="chip">${c[0]}${c[1]?`<em>${c[1]}</em>`:''}</span>`).join('')}</div></div>`).join('');
+$('#certs').innerHTML=certs.map(c=>`<div class="o"><b>${c[0]}</b><p>${c[1]} · ${c[2]} · ${c[3]} · código ${c[4]}</p><div class="lk">${link('certificados/'+c[5]+'.jpg','Ver certificado')}</div></div>`).join('');
 const root=document.documentElement;
 try{const t=localStorage.getItem('tema');if(t)root.dataset.theme=t}catch(e){}
 $('#tema').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('tema',t)}catch(e){}};
